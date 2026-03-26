@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cloud Forge • Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="theme-clear light">
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loading-content">
+    <div class="spinner">
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+    </div>
+    <p class="loading-text">Loading Weather...</p>
+  </div>
+</div>
+
+<main class="app">
+
+  <!-- HEADER -->
+  <header class="top">
+    <h1>Cloud Forge</h1>
+   
+  </header>
+
+  <!-- SEARCH -->
+  <form id="weatherForm" class="search">
+    <input id="cityInput" type="text" placeholder="Enter city name" />
+    <button type="submit">Search</button>
+    <button id="locationBtn">📍 Use Location</button>
+  </form>
+
+   
+
+  <p id="error" class="error"></p>
+
+  <!-- WEATHER CARD -->
+  <section id="weatherCard" class="card hidden">
+
+    <!-- CURRENT -->
+<!-- CURRENT (UPDATED STRUCTURE) -->
+<div class="current">
+
+  <div class="location-row">
+    <div>
+      <h2 id="cityName">--</h2>
+      <p id="weatherText">--</p>
+    </div>
+
+    <div class="icon-wrap">
+      <img id="weatherIcon" alt="weather icon" />
+    </div>
+  </div>
+
+  <div class="temp-main">
+    <span id="temp">--</span><span class="unit">°C</span>
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+  
+    <!-- STATS GRID -->
+    <div class="stats">
+
+      <div class="stat">
+        <h1 id="humidity">--</h1>
+        <span>Humidity</span>
+      </div>
+
+      <div class="stat">
+        <h1 id="wind">--</h1>
+        <span>Wind</span>
+      </div>
+
+      <div class="stat">
+        <h1 id="aqi">--</h1>
+        <span>AQI</span>
+      </div>
+
+      <div class="stat">
+        <h1 id="uv">--</h1>
+        <span>UV Index</span>
+      </div>
+
+      <div class="stat stat-feels">
+        <h1 id="feelsLike">--</h1>
+        <span id="feelsReason">Normal conditions</span>
+      </div>
+
+      <div class="stat stat-windd">
+        <h1 id="windDir">Direction: --</h1>
+        <span>Wind Direction</span>
+      </div>
+
+      <div class="stat stat-wind">
+        <h1 id="windGust">Gusts: -- km/h</h1>
+        <span>Wind Gusts</span>
+      </div>
+
+    </div>
+
+    <!-- HOURLY -->
+    <h3>Hourly Forecast</h3>
+    <div id="hourly" class="hourly"></div>
+
+    <!-- DAILY -->
+    <h3>5-Day Forecast</h3>
+    <div id="daily" class="daily"></div>
+
+    <!-- EXTRAS -->
+    <div id="alerts" class="alert hidden"></div>
+    <div id="minuteCast" class="minute hidden"></div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

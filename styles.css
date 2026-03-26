@@ -1,0 +1,436 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #1e293b;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: .5s;
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid rgba(255, 255, 255, .1);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1.8s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+  inset: 8px;
+  border-top-color: #e0e7ff;
+  animation-direction: reverse;
+}
+
+.spinner-ring:nth-child(3) {
+  inset: 15px;
+  border-top-color: #c7d2fe;
+}
+
+.spinner-ring:nth-child(4) {
+  inset: 23px;
+  border-top-color: #a5b4fc;
+  animation-direction: reverse;
+}
+
+.loading-text {
+  font-size: 25px;
+  font-weight: 600;
+  color: #00ffbb;
+  letter-spacing: .5px;
+}
+
+main.app {
+  width: 100%;
+  max-width: 1000px;
+}
+
+header.top {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00aeff, #fff);
+  background-clip: text;
+  color: transparent;
+}
+
+h3 {
+  font-size: 22px;
+  color: #000;
+  margin: 20px;
+}
+
+
+form.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+input,
+button {
+  height: 56px;
+  border-radius: 28px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  background: #fff;
+}
+
+button {
+  padding: 0 28px;
+  border: 0;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+#error {
+  display: none;
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  background: rgba(70, 67, 67, .73);
+  color: #ed0404;
+  border-left: 4px solid;
+  border-radius: 8px;
+}
+
+#error:not(:empty) {
+  display: block;
+}
+
+section.card {
+  padding: 50px;
+  border-radius: 60px;
+  background: linear-gradient(180deg, #fff, #6b737c);
+}
+
+.location-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+#cityName {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.icon-wrap {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, .18);
+}
+
+.icon-wrap img {
+  width: 72px;
+}
+
+.temp-main {
+  font-size: 70px;
+  font-weight: 900;
+}
+
+.unit {
+  font-size: 45px;
+  color: #64748b;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.stat {
+  padding: 24px 16px;
+  text-align: center;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, .1);
+  transition: .3s;
+}
+
+.stat:hover {
+  transform: translateY(-6px);
+}
+
+.stat h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #2563eb;
+}
+
+.stat span {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #3a3f47;
+}
+
+.stat-windd {
+  grid-area: 2 / 1 / 3 / 3;
+}
+
+.stat-wind {
+  grid-area: 2 / 4 / 3 / 6;
+}
+
+.hourly,
+.daily {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+.hour-card,
+.day-card {
+  width: 110px;
+  padding: 20px 16px;
+  text-align: center;
+  border-radius: 20px;
+  background: #fff;
+  transition: .3s;
+}
+
+.hour-card:hover,
+.day-card:hover {
+  transform: translateY(-4px);
+}
+
+.hour-card img,
+.day-card img {
+  width: 56px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+
+/* ================= RESPONSIVE ================= */
+
+/* ---------- TABLET (≤ 1024px) ---------- */
+@media (max-width: 1024px) {
+  body {
+    padding: 32px 16px;
+  }
+
+  main.app {
+    max-width: 90%;
+  }
+
+  section.card {
+    padding: 40px;
+    border-radius: 48px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  #cityName {
+    font-size: 34px;
+  }
+
+  .temp-main {
+    font-size: 60px;
+  }
+
+  .unit {
+    font-size: 36px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .stat-windd,
+  .stat-wind {
+    grid-area: auto;
+  }
+
+  .hour-card,
+  .day-card {
+    width: 100px;
+  }
+}
+
+/* ---------- MOBILE (≤ 768px) ---------- */
+@media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  header.top {
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  form.search {
+    flex-direction: column;
+  }
+
+  input,
+  button {
+    width: 100%;
+  }
+
+  section.card {
+    padding: 32px 24px;
+    border-radius: 36px;
+  }
+
+  .location-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #cityName {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .icon-wrap {
+    width: 96px;
+    height: 96px;
+  }
+
+  .icon-wrap img {
+    width: 60px;
+  }
+
+  .temp-main {
+    font-size: 52px;
+    text-align: center;
+  }
+
+  .unit {
+    font-size: 32px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .stat {
+    padding: 20px 14px;
+  }
+
+  .stat h1 {
+    font-size: 20px;
+  }
+
+  .hourly,
+  .daily {
+    gap: 14px;
+  }
+
+  .hour-card,
+  .day-card {
+    width: 90px;
+    padding: 16px 12px;
+  }
+
+  h3 {
+    text-align: center;
+    margin: 16px 0;
+  }
+}
+
+/* ---------- SMALL MOBILE (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  section.card {
+    padding: 24px 18px;
+    border-radius: 28px;
+  }
+
+  .temp-main {
+    font-size: 46px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hour-card,
+  .day-card {
+    width: 82px;
+  }
+}
